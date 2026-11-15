@@ -37,12 +37,16 @@ import sys
 from pathlib import Path
 
 # ──────────────── 配置 ────────────────
-# 图表源（mxml + fxg + icons）：默认是制图机上的解压目录，可用 ELLEN_CHART_ROOT 覆盖。
-SOURCE_ROOT = Path(os.environ.get('ELLEN_CHART_ROOT') or r'D:\edge下载\GIEnemyChartXML-main')
 WIKI_ROOT = Path(__file__).resolve().parent.parent
-COLLECTED_DIR = Path(r'D:\EllenDB\workspace\ec_tmp\collected_all')
-GEN_REPORT = Path(r'D:\EllenDB\workspace\ec_tmp\gen_all\_generation_report.json')
-LAUNCHER_ICON_DIR = Path(r'D:\EllenDB\ellen-launcher\Installer\Publish\Resource\EnemyArchives\MonsterIcons')
+ELLENDB_ROOT = WIKI_ROOT.parent
+
+# 图表源（mxml + fxg + icons）：由 ELLEN_CHART_ROOT 指定，或放在仓库同级的 GIEnemyChartXML-main；
+# 不再写死盘符与中文目录名（换机器无需改代码）。
+SOURCE_ROOT = Path(os.environ.get('ELLEN_CHART_ROOT') or (ELLENDB_ROOT / 'GIEnemyChartXML-main'))
+COLLECTED_DIR = Path(os.environ.get('ELLEN_COLLECTED_DIR') or (ELLENDB_ROOT / 'workspace/ec_tmp/collected_all'))
+GEN_REPORT = Path(os.environ.get('ELLEN_GEN_REPORT') or (ELLENDB_ROOT / 'workspace/ec_tmp/gen_all/_generation_report.json'))
+LAUNCHER_ICON_DIR = Path(os.environ.get('ELLEN_LAUNCHER_ICONS')
+                         or (ELLENDB_ROOT / 'ellen-launcher/Installer/Publish/Resource/EnemyArchives/MonsterIcons'))
 
 # 分类映射（catalog 规范名 → 中文；顺序即页面标签顺序）
 CATEGORY_LABELS = {
