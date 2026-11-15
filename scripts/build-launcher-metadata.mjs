@@ -291,10 +291,57 @@ let linkCount = 0;
     merged.set(id, { Id: id, Name: h.Name, Description: h.Description || '' });
   }
 
+  /* TextMap 兜底：词条释义的正文本来就在 TextMapCHS 里，只是 HyperlinkName 表没有导出到 AOG，
+     所以 id → 文本哈希 的对应关系要自己维护（scripts/seed/hyperlinks-textmap.json，已逐条核对）。
+     只有正文里确实出现词条名才采用，避免把技能说明错当成释义。 */
+  const textMapPath = join(ROOT, 'scripts', '.cache', 'aog', 'TextMapCHS.json');
+  const textMapPickPath = join(ROOT, 'scripts', 'seed', 'hyperlinks-textmap.json');
+  let textMapFilled = 0;
+  if (existsSync(textMapPath) && existsSync(textMapPickPath)) {
+    const textMap = readJson(textMapPath) || {};
+    const picks = readJson(textMapPickPath) || {};
+    for (const [id, hash] of Object.entries(picks)) {
+      if (String(id).startsWith('_')) continue;
+      const entry = merged.get(Number(id));
+      if (!entry || (entry.Description || '').trim()) continue;
+
+      const raw = textMap[String(hash)];
+      if (!raw) {
+        problems.push(`hyperlink ${id} ${entry.Name}: TextMap ${hash} 不存在`);
+        continue;
+      }
+
+      /* {PARAM#...} 是游戏按天赋等级实时替换的数值，静态快照取不到，写成「若干」而不是编一个数 */
+      const text = stripTags(raw)
+        .replace(/\{PARAM#[^}]*\}/g, '若干')
+        .replace(/\{SPRITE#[^}]*\}/g, '')
+        .trim();
+      /* 词条名可能带「」（如「剑气」），正文里未必带括号，比对时去掉 */
+      const plainName = entry.Name.replace(/[「」]/g, '');
+      if (!text.includes(plainName)) {
+        problems.push(`hyperlink ${id} ${entry.Name}: TextMap ${hash} 正文不含词条名，已跳过`);
+        continue;
+      }
+
+      entry.Description = text;
+      textMapFilled++;
+    }
+  }
+
   if (merged.size) {
     const list = [...merged.values()].sort((a, b) => a.Id - b.Id);
     writeJson('HyperLinkName.json', list);
     linkCount = list.length;
+
+    const empty = list.filter((x) => !(x.Description || '').trim());
+    if (textMapFilled) {
+      console.log(`  词条：TextMap 补描述 ${textMapFilled} 条`);
+    }
+    if (empty.length) {
+      /* 这些是 TextMap 里确实没有独立释义段的系统词条（如「夜魂加持」「剑气」），
+         保持留空，界面上只显示名字；新增词条如果出现在这里，说明需要补一条 seed。 */
+      console.log(`  词条：无独立释义 ${empty.length} 条 → ${empty.map((x) => x.Name).join('、')}`);
+    }
   }
 }
 
