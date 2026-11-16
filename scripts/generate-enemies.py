@@ -195,6 +195,31 @@ def float_num(s):
     return int(v) if v.is_integer() else v
 
 
+def extract_leyline_mechanism(blocks):
+    """幽境 mxml 右侧「机制数据」段的机制条目 → [{text, desc}]。
+
+    版式：标题块（如「克寒豪胆：」x≈1472，短文本，以中文冒号结尾），
+    紧随其下是同 x 的正文块；一段正文可能含 (N4)/(N5) 分支与换行。
+    标题块按 y 排序，取下一个正文块作为 desc（跳过其它短标题）。
+    """
+    titles = [(y, x, t.strip()) for y, x, t in blocks
+              if x >= 1400 and t.strip().endswith('：') and len(t.strip()) <= 12]
+    if not titles:
+        return []
+    bodies = [(y, x, t.strip()) for y, x, t in blocks
+              if x >= 1400 and not t.strip().endswith('：')
+              and len(t.strip()) > 12 and '机制数据' not in t]
+    notes = []
+    for ty, tx, title in titles:
+        cands = [(by - ty, bx, b) for by, bx, b in bodies
+                 if by > ty and abs(bx - tx) < 80]
+        if not cands:
+            continue
+        cands.sort(key=lambda c: (c[0], c[1]))
+        notes.append({'text': title.rstrip('：'), 'desc': cands[0][2]})
+    return notes
+
+
 def extract_leyline_difficulty(blocks):
     """幽境难度表：困难 - N3 Lv.90 表头 + HP / ×倍率 / ATK / 优势机制四列。"""
     headers = []
@@ -1706,17 +1731,21 @@ def main():
             if i < len(fields_skills):
                 fields_skills[i]['icon'] = dest.name
         portrait = export_portrait(ley_source, img_dir)
+        ley_blocks = parse_mxml_blocks(ley_source.mxml) if ley_source and ley_source.mxml else []
+        ley_notes = ley_e['notes']
+        if not ley_notes and ley_blocks:
+            # 幽境机制数据在 mxml 右侧「机制数据」段，上游字段不带 → 从版式提取
+            ley_notes = extract_leyline_mechanism(ley_blocks)
         base['leyline'] = {
             'name': ley_e['name'],
             'nameEn': ley_e['nameEn'],
             'category': ley_e['category'],
             'categoryLabel': ley_e['categoryLabel'],
             'portrait': portrait,
-            'difficulties': extract_leyline_difficulty(parse_mxml_blocks(ley_source.mxml))
-            if ley_source and ley_source.mxml else [],
+            'difficulties': extract_leyline_difficulty(ley_blocks),
             'resistances': ley_e['resistances'],
             'skills': ley_e['skills'],
-            'notes': ley_e['notes'],
+            'notes': ley_notes,
             'shields': ley_e['shields'],
         }
         # 幽境难度兜底：mxml 表拿不到时用 Coefficients/DefaultLevels
@@ -2028,6 +2057,14 @@ def main():
             _parent = next((x for x in entries if x['name'] == _rule.get('parent')), None)
             if not _child or not _parent:
                 continue
+            _notes = _child.get('notes') or []
+            if not _notes and _child.get('_internal_id'):
+                # 幽境机制在 mxml 右侧「机制数据」段，上游字段可能为空 → 从版式提取
+                _src = next((s for s in sources
+                             if s.mxml and (s.name == _child.get('name')
+                                            or s.name in _child.get('name', ''))), None)
+                if _src:
+                    _notes = extract_leyline_mechanism(parse_mxml_blocks(_src.mxml))
             _parent['leyline'] = {
                 'name': _child['name'],
                 'nameEn': _child.get('nameEn', ''),
@@ -2037,7 +2074,7 @@ def main():
                 'difficulties': [],
                 'resistances': _child.get('resistances') or [],
                 'skills': _child.get('skills') or [],
-                'notes': _child.get('notes') or [],
+                'notes': _notes,
                 'shields': _child.get('shields') or [],
             }
             _tg = _parent.setdefault('tags', [])
