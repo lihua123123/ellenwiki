@@ -1,0 +1,132 @@
+{
+ "name": "冰结镜映体",
+ "nameEn": "Icebound Reflection",
+ "subtitle": "无神智的游荡者",
+ "category": "ElementalLifeforms",
+ "categoryLabel": "元素生命",
+ "tier": "Elite",
+ "defaultLevel": 100,
+ "baseStats": {
+  "hp": {
+   "Value": 122.256,
+   "Curve": "HP_2"
+  },
+  "atk": {
+   "Value": 62.8,
+   "Curve": "ATK_2"
+  },
+  "def": {
+   "Value": 500,
+   "Curve": "DEF_1"
+  }
+ },
+ "resistances": [
+  {
+   "name": "正常",
+   "pyro": 10,
+   "hydro": 10,
+   "anemo": 10,
+   "electro": 10,
+   "dendro": 10,
+   "cryo": "IMM",
+   "geo": 10,
+   "physical": 10
+  },
+  {
+   "name": "黯淡",
+   "pyro": 10,
+   "hydro": 10,
+   "anemo": 10,
+   "electro": 10,
+   "dendro": 10,
+   "cryo": 30,
+   "geo": 10,
+   "physical": 10
+  }
+ ],
+ "elementMastery": 0,
+ "multiplayerGroup": "1",
+ "weight": 150,
+ "skills": [
+  {
+   "name": "猎骨留痕",
+   "type": "输出",
+   "icon": "skill-1.webp",
+   "description": "冰镜进行2段的抓划攻击，均造成<span class=\"cryo\">**65%**</span>伤害；若玩家位于侧方，则追加一段扫尾攻击造成<span class=\"cryo\">**80%**</span>伤害。"
+  },
+  {
+   "name": "顷锋收斫",
+   "type": "位移",
+   "icon": "skill-2.webp",
+   "description": "位于远处时，冰镜作势，短暂停留并迅速冲击，造成<span class=\"cryo\">**90%**</span>伤害，通常施放2次。"
+  },
+  {
+   "name": "碎镜凛枝",
+   "type": "输出",
+   "icon": "skill-3.webp",
+   "description": "位于近处时，冰镜将凝结尖冰，随后掷向地面爆裂，造成<span class=\"cryo\">**100%**</span>伤害。"
+  },
+  {
+   "name": "灯雪闪璨",
+   "type": "远程",
+   "icon": "skill-4.webp",
+   "description": "位于远处时，冰镜凝结霜露，从中持续释放出约22枚追踪冰晶，均造成<span class=\"cryo\">**45%,\n22.5%,4.5%**</span>伤害。"
+  },
+  {
+   "name": "轮掣翻棱",
+   "type": "防御",
+   "icon": "skill-5.webp",
+   "description": "处于侧方时，冰镜将直接进行甩尾攻击，造成<span class=\"cryo\">**80%**</span>伤害。"
+  },
+  {
+   "name": "畴染臻灭",
+   "type": "天赋",
+   "icon": "skill-6.webp",
+   "description": "冰镜初始自附着<span class=\"cryo\">**2单位冻元素**</span>且<c=#ffdfbf>免疫冰元素伤害与冻结</c>，受<c=#bfcdff>「星烁反应」</c>影响后失去附着与免疫，同时外观也变得更为黯淡。"
+  }
+ ],
+ "notes": [],
+ "shields": [],
+ "chargebar": [],
+ "energy": {
+  "element": "Cryo",
+  "elementLabel": "冰",
+  "raw": "CP[66,33,0]",
+  "rows": [
+   {
+    "hp": 66,
+    "particle": 1,
+    "orb": 0
+   },
+   {
+    "hp": 33,
+    "particle": 1,
+    "orb": 0
+   },
+   {
+    "hp": 0,
+    "particle": 1,
+    "orb": 0
+   }
+  ]
+ },
+ "levelRows": [
+  {
+   "label": "精英",
+   "level": 100,
+   "hp": 499140,
+   "atk": 12311,
+   "weight": 150,
+   "tenacity": 210
+  }
+ ],
+ "leyline": null,
+ "id": "icebound-reflection",
+ "images": [
+  "chart.webp"
+ ],
+ "icon": "avatar.webp",
+ "tags": [
+  "元素生命"
+ ]
+}

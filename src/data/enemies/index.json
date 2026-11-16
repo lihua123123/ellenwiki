@@ -13,7 +13,7 @@
   {
    "key": "MagicalBeasts",
    "label": "异种魔兽",
-   "count": 154
+   "count": 153
   },
   {
    "key": "Abyss",
@@ -43,7 +43,7 @@
   {
    "key": "Legends",
    "label": "地方传奇",
-   "count": 61
+   "count": 62
   },
   {
    "key": "StygianOnslaught",
@@ -68,7 +68,7 @@
   {
    "key": "Tps",
    "label": "第三人称射击（TPS）",
-   "count": 19
+   "count": 21
   }
  ],
  "enemies": [
@@ -860,13 +860,13 @@
    "stateCount": 0
   },
   {
-   "id": "冰结镜映体",
+   "id": "icebound-reflection",
    "name": "冰结镜映体",
-   "nameEn": "",
+   "nameEn": "Icebound Reflection",
    "category": "ElementalLifeforms",
    "categoryLabel": "元素生命",
-   "tier": "",
-   "icon": "",
+   "tier": "Elite",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],
@@ -4669,13 +4669,13 @@
    "stateCount": 0
   },
   {
-   "id": "厄生古树种",
+   "id": "elder-blighttree",
    "name": "厄生古树种",
-   "nameEn": "",
+   "nameEn": "Elder Blighttree",
    "category": "Legends",
    "categoryLabel": "地方传奇",
-   "tier": "",
-   "icon": "",
+   "tier": "Legend",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],
@@ -4701,13 +4701,13 @@
    "stateCount": 0
   },
   {
-   "id": "喧闹兽众-斯塔夫罗金",
+   "id": "rowdy-beast-host-stavrogin",
    "name": "喧闹兽众·斯塔夫罗金",
-   "nameEn": "",
+   "nameEn": "Rowdy Beast Host: Stavrogin",
    "category": "Legends",
    "categoryLabel": "地方传奇",
-   "tier": "",
-   "icon": "",
+   "tier": "Legend",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],
@@ -4717,13 +4717,13 @@
    "stateCount": 0
   },
   {
-   "id": "喧闹兽众-瓦尔瓦拉",
+   "id": "rowdy-beast-host-varvara",
    "name": "喧闹兽众·瓦尔瓦拉",
-   "nameEn": "",
+   "nameEn": "Rowdy Beast Host: Varvara",
    "category": "Legends",
    "categoryLabel": "地方传奇",
-   "tier": "",
-   "icon": "",
+   "tier": "Legend",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],
@@ -4733,13 +4733,13 @@
    "stateCount": 0
   },
   {
-   "id": "喧闹兽众-维尔霍文斯基",
+   "id": "rowdy-beast-host-verkhovensky",
    "name": "喧闹兽众·维尔霍文斯基",
-   "nameEn": "",
+   "nameEn": "Rowdy Beast Host: Verkhovensky",
    "category": "Legends",
    "categoryLabel": "地方传奇",
-   "tier": "",
-   "icon": "",
+   "tier": "Legend",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],
@@ -4804,6 +4804,22 @@
    "categoryLabel": "地方传奇",
    "tier": "",
    "icon": "",
+   "hasLeyline": false,
+   "leyName": "",
+   "aliases": [],
+   "tags": [
+    "地方传奇"
+   ],
+   "stateCount": 0
+  },
+  {
+   "id": "ancient-ironquill",
+   "name": "太古硬猬兽",
+   "nameEn": "Ancient Ironquill",
+   "category": "Legends",
+   "categoryLabel": "地方传奇",
+   "tier": "Legend",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],
@@ -5793,22 +5809,6 @@
    "stateCount": 0
   },
   {
-   "id": "glaciomancer",
-   "name": "凝冰秘法师",
-   "nameEn": "Glaciomancer",
-   "category": "MagicalBeasts",
-   "categoryLabel": "异种魔兽",
-   "tier": "Common",
-   "icon": "avatar.webp",
-   "hasLeyline": false,
-   "leyName": "",
-   "aliases": [],
-   "tags": [
-    "异种魔兽"
-   ],
-   "stateCount": 0
-  },
-  {
    "id": "yumkasaurus",
    "name": "匿叶龙",
    "nameEn": "Yumkasaurus",
@@ -6341,13 +6341,13 @@
    "stateCount": 0
   },
   {
-   "id": "嵌合蝎尾怪",
+   "id": "chimeric-skorp",
    "name": "嵌合蝎尾怪",
-   "nameEn": "",
+   "nameEn": "Chimeric Skorp",
    "category": "MagicalBeasts",
    "categoryLabel": "异种魔兽",
-   "tier": "",
-   "icon": "",
+   "tier": "Common",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],
@@ -6389,13 +6389,13 @@
    "stateCount": 0
   },
   {
-   "id": "嵌合鳄蹄兽",
+   "id": "chimeric-crocohoof",
    "name": "嵌合鳄蹄兽",
-   "nameEn": "",
+   "nameEn": "Chimeric Crocohoof",
    "category": "MagicalBeasts",
    "categoryLabel": "异种魔兽",
-   "tier": "",
-   "icon": "",
+   "tier": "Common",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],
@@ -6853,13 +6853,13 @@
    "stateCount": 0
   },
   {
-   "id": "浪涛锚定者",
+   "id": "wavebinder",
    "name": "浪涛锚定者",
-   "nameEn": "",
+   "nameEn": "Wavebinder",
    "category": "MagicalBeasts",
    "categoryLabel": "异种魔兽",
-   "tier": "",
-   "icon": "",
+   "tier": "Boss",
+   "icon": "avatar.webp",
    "hasLeyline": true,
    "leyName": "浪涛锚定者·狂飙突噬",
    "aliases": [],
@@ -8606,7 +8606,7 @@
    "stateCount": 0
   },
   {
-   "id": "oprichniki-support-trooper",
+   "id": "愚人众特辖队-支援兵",
    "name": "愚人众特辖队·支援兵",
    "nameEn": "Oprichniki Support Trooper",
    "category": "Fatui",
@@ -10126,13 +10126,13 @@
    "stateCount": 0
   },
   {
-   "id": "赝造的角骏",
+   "id": "the-false-horned-steed",
    "name": "赝造的角骏",
-   "nameEn": "",
+   "nameEn": "The False Horned Steed",
    "category": "NonCategorized",
    "categoryLabel": "无分类",
-   "tier": "",
-   "icon": "",
+   "tier": "Quest",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],
@@ -11057,6 +11057,22 @@
    "stateCount": 0
   },
   {
+   "id": "oprichniki-support-trooper",
+   "name": "HP:573(1.0TH)",
+   "nameEn": "Oprichniki Support Trooper",
+   "category": "Tps",
+   "categoryLabel": "第三人称射击（TPS）",
+   "tier": "",
+   "icon": "avatar.webp",
+   "hasLeyline": false,
+   "leyName": "",
+   "aliases": [],
+   "tags": [
+    "第三人称射击（TPS）"
+   ],
+   "stateCount": 0
+  },
+  {
    "id": "先锋士tps",
    "name": "先锋士TPS",
    "nameEn": "",
@@ -11064,6 +11080,22 @@
    "categoryLabel": "第三人称射击（TPS）",
    "tier": "",
    "icon": "",
+   "hasLeyline": false,
+   "leyName": "",
+   "aliases": [],
+   "tags": [
+    "第三人称射击（TPS）"
+   ],
+   "stateCount": 0
+  },
+  {
+   "id": "glaciomancer",
+   "name": "凝冰秘法师",
+   "nameEn": "Glaciomancer",
+   "category": "Tps",
+   "categoryLabel": "第三人称射击（TPS）",
+   "tier": "",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],
@@ -11175,7 +11207,7 @@
    "category": "Tps",
    "categoryLabel": "第三人称射击（TPS）",
    "tier": "",
-   "icon": "avatar.webp",
+   "icon": "",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [
@@ -11235,13 +11267,13 @@
    "stateCount": 0
   },
   {
-   "id": "烁晶之人",
+   "id": "the-shimmering-one",
    "name": "烁晶之人",
-   "nameEn": "",
+   "nameEn": "The Shimmering One",
    "category": "Tps",
    "categoryLabel": "第三人称射击（TPS）",
    "tier": "",
-   "icon": "",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],
@@ -11299,13 +11331,13 @@
    "stateCount": 0
   },
   {
-   "id": "萨杜诺娃",
+   "id": "sadunova",
    "name": "萨杜诺娃",
-   "nameEn": "",
+   "nameEn": "Sadunova",
    "category": "Tps",
    "categoryLabel": "第三人称射击（TPS）",
    "tier": "",
-   "icon": "",
+   "icon": "avatar.webp",
    "hasLeyline": false,
    "leyName": "",
    "aliases": [],

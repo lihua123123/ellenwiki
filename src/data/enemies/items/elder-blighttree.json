@@ -1,0 +1,154 @@
+{
+ "name": "厄生古树种",
+ "nameEn": "Elder Blighttree",
+ "subtitle": "",
+ "category": "Legends",
+ "categoryLabel": "地方传奇",
+ "tier": "Legend",
+ "defaultLevel": 103,
+ "baseStats": {
+  "hp": {
+   "Value": 1222.56,
+   "Curve": "HP_2"
+  },
+  "atk": {
+   "Value": 100.48,
+   "Curve": "ATK_2"
+  },
+  "def": {
+   "Value": 500,
+   "Curve": "DEF_1"
+  }
+ },
+ "resistances": [
+  {
+   "name": "正常",
+   "pyro": 10,
+   "hydro": 10,
+   "anemo": 10,
+   "electro": 10,
+   "dendro": 10,
+   "cryo": 10,
+   "geo": 30,
+   "physical": 10
+  },
+  {
+   "name": "瘫痪",
+   "pyro": -40,
+   "hydro": -40,
+   "anemo": -40,
+   "electro": -40,
+   "dendro": -40,
+   "cryo": -40,
+   "geo": -20,
+   "physical": -40
+  }
+ ],
+ "elementMastery": 0,
+ "multiplayerGroup": "1",
+ "weight": 300,
+ "skills": [
+  {
+   "name": "击木弹石",
+   "type": "远程",
+   "icon": "skill-1.webp",
+   "description": "古树从地里面扣出一块晶髓，扔向玩家，造成<c=#ffe599>100%</c>伤害。"
+  },
+  {
+   "name": "形槁戒惧",
+   "type": "位移",
+   "icon": "skill-2.webp",
+   "description": "古树突然跃起，并重重击地，造成<c=#ffe599>125%</c>伤害。开局使用时，造成<c=#b8b8b8>100%</c>伤害。"
+  },
+  {
+   "name": "盘梢髓岩",
+   "type": "输出",
+   "icon": "skill-3.webp",
+   "description": "树妖进行3段普通攻击，依次造成<c=#ffe599>75%,75%,100%</c>伤害。"
+  },
+  {
+   "name": "赤朽殃生",
+   "type": "定点",
+   "icon": "skill-4.webp",
+   "description": "击破护罩后，树妖蹲伏地面，在玩家处唤出厄生刺丛，造成<c=#ffe599>50%</c>伤害，该刺随后向外扩张，造成<c=#ffe599>100%</c>伤害。"
+  },
+  {
+   "name": "古生常御",
+   "type": "防御",
+   "icon": "skill-5.webp",
+   "description": "树妖初始附属`灾生护罩`，在护罩击破后树妖将汲取灾厄之力，使其能够释放灾厄晶体的相关技能，并能在一段时间后进行「扎根」恢复护罩。"
+  },
+  {
+   "name": "摧靡横祸",
+   "type": "猛攻",
+   "icon": "skill-6.webp",
+   "description": "护罩破除后，若生命值低于<c=#ffdfbf>40%</c>或经过<c=#ffdfbf>50s</c>，树妖将大跳到场地边缘进行「扎根」，持续恢复护罩厚度。期间持续生成厄生刺丛，并额外生成追踪性赤髓，造成<c=#ffe599>80%</c>伤害。在蓄力完成时将发射大量不稳定赤髓，造成<c=#ffe599>100%</c>伤害。进入「扎根」范围内后树妖不再进行攻击。"
+  }
+ ],
+ "notes": [
+  {
+   "text": "灾生护罩",
+   "desc": "<c=#ffe599>12岩</c>盾或<c=#ffe599>48岩</c>盾(深渊)。受<c=#bfceff>「星烁反应」</c>影响，受到有附着的<c=#ffacff>雷</c>/<span class=\"anemo\">**风**</span>/<span class=\"cryo\">**冰**</span>元素的伤害时，<c=#ffe599>-4</c>岩。\n「扎根」持续<c=#ffdfbf>14s</c>，期间将缓慢恢复灾生护罩，进入「扎根」范围内将不会继续恢复，并在结束后恢复护罩<c=#ffdfbf>50%</c>的厚度，若此时击破了护罩，则瘫痪<c=#ffdfbf>12s</c>，恢复后<c=#ffdfbf>恢复全部灾生护罩</c>。"
+  }
+ ],
+ "shields": [
+  {
+   "name": "灾生护罩",
+   "description": "<c=#ffe599>12岩</c>盾或<c=#ffe599>48岩</c>盾(深渊)。受<c=#bfceff>「星烁反应」</c>影响，受到有附着的<c=#ffacff>雷</c>/<span class=\"anemo\">**风**</span>/<span class=\"cryo\">**冰**</span>元素的伤害时，<c=#ffe599>-4</c>岩。\n「扎根」持续<c=#ffdfbf>14s</c>，期间将缓慢恢复灾生护罩，进入「扎根」范围内将不会继续恢复，并在结束后恢复护罩<c=#ffdfbf>50%</c>的厚度，若此时击破了护罩，则瘫痪<c=#ffdfbf>12s</c>，恢复后<c=#ffdfbf>恢复全部灾生护罩</c>。",
+   "elementType": "Rock",
+   "duration": 14
+  }
+ ],
+ "chargebar": [],
+ "energy": {
+  "element": "Geo",
+  "elementLabel": "岩",
+  "raw": "GP[66,33,0x2]",
+  "rows": [
+   {
+    "hp": 66,
+    "particle": 1,
+    "orb": 0
+   },
+   {
+    "hp": 33,
+    "particle": 1,
+    "orb": 0
+   },
+   {
+    "hp": 0,
+    "particle": 2,
+    "orb": 0
+   }
+  ]
+ },
+ "levelRows": [
+  {
+   "label": "地方传奇",
+   "level": 103,
+   "hp": 5484160,
+   "atk": 20886,
+   "weight": 300,
+   "tenacity": 4000
+  },
+  {
+   "label": "历经百战",
+   "level": 100,
+   "hp": 1087127,
+   "hpNote": "21.78%",
+   "atk": 16251,
+   "atkNote": "82.5%",
+   "weight": 300,
+   "tenacity": 4000
+  }
+ ],
+ "leyline": null,
+ "id": "elder-blighttree",
+ "images": [
+  "chart.webp"
+ ],
+ "icon": "avatar.webp",
+ "tags": [
+  "地方传奇"
+ ]
+}

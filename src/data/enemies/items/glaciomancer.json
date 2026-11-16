@@ -2,17 +2,17 @@
  "name": "凝冰秘法师",
  "nameEn": "Glaciomancer",
  "subtitle": "",
- "category": "MagicalBeasts",
- "categoryLabel": "异种魔兽",
- "tier": "Common",
- "defaultLevel": 100,
+ "category": "Tps",
+ "categoryLabel": "第三人称射击（TPS）",
+ "tier": "",
+ "defaultLevel": 20,
  "baseStats": {
   "hp": {
-   "Value": 16.301,
+   "Value": 4.580535,
    "Curve": "HP_2"
   },
   "atk": {
-   "Value": 32.66,
+   "Value": 58.575784,
    "Curve": "ATK_2"
   },
   "def": {
@@ -58,6 +58,10 @@
  ],
  "notes": [
   {
+   "text": "机制",
+   "desc": "特殊区域内，秘法师会获得初始冰护甲，该护甲拥有<span class=\"cryo\">**6单位冻元素**</span>，护甲庇护下秘法师的<c=#ffdfbf>全抗+200%</c>，受到霰弹枪攻击后会直接<c=#ffdfbf>失去50%</c>厚度，击破后不会再生。"
+  },
+  {
    "text": "冰棺",
    "desc": "8冻盾，击破会直接击败秘法师。「星烁反应」会使雷/风的相应反应消耗比变为1:4。"
   }
@@ -71,24 +75,13 @@
   }
  ],
  "chargebar": [],
- "energy": {
-  "element": "Cryo",
-  "elementLabel": "冰",
-  "raw": "CP[0]",
-  "rows": [
-   {
-    "hp": 0,
-    "particle": 1,
-    "orb": 0
-   }
-  ]
- },
+ "energy": null,
  "levelRows": [
   {
-   "label": "普通",
-   "level": 100,
-   "hp": 66552,
-   "atk": 6402,
+   "label": "TPS射击",
+   "level": 20,
+   "hp": 287,
+   "atk": 780,
    "weight": 70,
    "tenacity": 50
   }
@@ -100,6 +93,6 @@
  ],
  "icon": "avatar.webp",
  "tags": [
-  "异种魔兽"
+  "第三人称射击（TPS）"
  ]
 }

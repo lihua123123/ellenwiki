@@ -1,18 +1,18 @@
 {
- "name": "愚人众特辖队·支援兵",
+ "name": "HP:573(1.0TH)",
  "nameEn": "Oprichniki Support Trooper",
  "subtitle": "",
- "category": "Fatui",
- "categoryLabel": "愚人众",
- "tier": "Common",
- "defaultLevel": 100,
+ "category": "Tps",
+ "categoryLabel": "第三人称射击（TPS）",
+ "tier": "",
+ "defaultLevel": 20,
  "baseStats": {
   "hp": {
-   "Value": 19.017599999999998,
+   "Value": 9.14511,
    "Curve": "HP_2"
   },
   "atk": {
-   "Value": 20.096000000000004,
+   "Value": 36.046636,
    "Curve": "ATK_2"
   },
   "def": {
@@ -30,7 +30,7 @@
    "dendro": 10,
    "cryo": 10,
    "geo": 10,
-   "physical": -20
+   "physical": 10
   }
  ],
  "elementMastery": 0,
@@ -47,53 +47,39 @@
    "name": "抵力慎行",
    "type": "输出",
    "icon": "skill-2.webp",
-   "description": "支援兵激活护盾并在原地防卫，一段时间后挥盾造成<c=#ffe599>100%</c>伤害。武器属「双极」物件，其可用`月`<c=#ccbfff>矩</c><c=#ebbfff>力</c>没收。"
+   "description": "支援兵激活护盾并在原地防卫，一段时间后挥盾造成<c=#ffe599>100%</c>伤害。护盾拥有3单位<c=#ffe599>岩元素</c>，继承10倍生命值，可被破坏。"
   },
   {
    "name": "赤手冲拳",
    "type": "其他",
    "icon": "skill-3.webp",
-   "description": "武器被夺后，支援兵向下挥出一记重拳，造成<c=#b8b8b8>10%</c>伤害。"
+   "description": "护盾被破坏后，支援兵向下挥出一记重拳，造成<c=#b8b8b8>10%</c>伤害。"
   },
   {
    "name": "赤手空拳",
    "type": "其他",
    "icon": "skill-4.webp",
-   "description": "武器被夺后，支援兵朝前打出一记勾拳，造成<c=#b8b8b8>10%</c>伤害。"
+   "description": "护盾被夺后，支援兵朝前打出一记勾拳，造成<c=#b8b8b8>10%</c>伤害。"
   }
  ],
  "notes": [],
  "shields": [],
  "chargebar": [],
- "energy": {
-  "element": "Geo",
-  "elementLabel": "岩",
-  "raw": "EnergyGroup:E_0001",
-  "rows": [
-   {
-    "hp": 0,
-    "particle": 1,
-    "orb": 0
-   }
-  ]
- },
+ "energy": null,
  "levelRows": [
   {
-   "label": "普通",
-   "level": 100,
-   "hp": 77644,
-   "atk": 3940,
+   "label": "TPS射击",
+   "level": 20,
+   "hp": 573,
+   "atk": 480,
    "weight": 70,
    "tenacity": 210
   }
  ],
  "leyline": null,
  "id": "oprichniki-support-trooper",
- "images": [
-  "chart.webp"
- ],
  "icon": "avatar.webp",
  "tags": [
-  "愚人众"
+  "第三人称射击（TPS）"
  ]
 }

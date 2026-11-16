@@ -1,0 +1,80 @@
+{
+ "name": "萨杜诺娃",
+ "nameEn": "Sadunova",
+ "subtitle": "抗性数据(单位%)",
+ "category": "Tps",
+ "categoryLabel": "第三人称射击（TPS）",
+ "tier": "",
+ "defaultLevel": 20,
+ "baseStats": {
+  "hp": {
+   "Value": 4.580535,
+   "Curve": "HP_2"
+  },
+  "atk": {
+   "Value": 40.552466,
+   "Curve": "ATK_2"
+  },
+  "def": {
+   "Value": 500,
+   "Curve": "DEF_1"
+  }
+ },
+ "resistances": [
+  {
+   "name": "正常",
+   "pyro": 10,
+   "hydro": 10,
+   "anemo": 20,
+   "electro": 10,
+   "dendro": 10,
+   "cryo": 10,
+   "geo": 10,
+   "physical": 10
+  }
+ ],
+ "elementMastery": 0,
+ "multiplayerGroup": "1",
+ "weight": 70,
+ "skills": [
+  {
+   "name": "拈戈星布",
+   "type": "远程",
+   "icon": "skill-1.webp",
+   "description": "萨杜诺娃将戟刀作箭，蓄力猛射，每次发射十字形排列的5枚弹幕，每枚造成<span class=\"anemo\">**100%**</span>伤害，可连续发射至多3次。"
+  },
+  {
+   "name": "不屈残意",
+   "type": "召唤",
+   "icon": "skill-2.webp",
+   "description": "低于<c=#ffdfbf>50%</c>生命值时，将召唤4只舞空羽骑士，这些风仙不会闪身或位移。"
+  }
+ ],
+ "notes": [],
+ "shields": [],
+ "chargebar": [],
+ "energy": null,
+ "levelRows": [
+  {
+   "label": "TPS射击",
+   "level": 20
+  },
+  {
+   "label": "TPS射击-召唤风仙",
+   "level": 20,
+   "hp": 287,
+   "atk": 540,
+   "weight": 70,
+   "tenacity": 50
+  }
+ ],
+ "leyline": null,
+ "id": "sadunova",
+ "images": [
+  "chart.webp"
+ ],
+ "icon": "avatar.webp",
+ "tags": [
+  "第三人称射击（TPS）"
+ ]
+}

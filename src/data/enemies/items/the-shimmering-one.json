@@ -1,0 +1,120 @@
+{
+ "name": "烁晶之人",
+ "nameEn": "The Shimmering One",
+ "subtitle": "唯私心执行超越的个体",
+ "category": "Tps",
+ "categoryLabel": "第三人称射击（TPS）",
+ "tier": "",
+ "defaultLevel": 20,
+ "baseStats": {
+  "hp": {
+   "Value": 658.352192,
+   "Curve": "HP_2"
+  },
+  "atk": {
+   "Value": 75.4,
+   "Curve": "ATK_2"
+  },
+  "def": {
+   "Value": 500,
+   "Curve": "DEF_1"
+  }
+ },
+ "resistances": [
+  {
+   "name": "正常",
+   "pyro": 50,
+   "hydro": 10,
+   "anemo": 10,
+   "electro": 10,
+   "dendro": 10,
+   "cryo": 30,
+   "geo": 10,
+   "physical": 10
+  }
+ ],
+ "elementMastery": 0,
+ "multiplayerGroup": "1",
+ "weight": 150,
+ "skills": [
+  {
+   "name": "猎骨留痕",
+   "type": "输出",
+   "icon": "skill-1.webp",
+   "description": "烁晶人进行2段的抓划攻击，均造成<span class=\"cryo\">**65%**</span>伤害；若玩家位于侧方，则追加一段扫尾攻击造成<span class=\"cryo\">**80%**</span>伤害。"
+  },
+  {
+   "name": "顷锋收斫",
+   "type": "位移",
+   "icon": "skill-2.webp",
+   "description": "位于远处时，烁晶人作势，短暂停留并迅速冲击，造成<span class=\"cryo\">**90%**</span>伤害，通常施放2次。若为进行摧毁建筑物进行的冲击，则仅造成<span class=\"cryo\">**30%**</span>伤害."
+  },
+  {
+   "name": "灯雪闪璨",
+   "type": "远程",
+   "icon": "skill-3.webp",
+   "description": "位于远处时，烁晶人凝结霜露，从中持续释放出约22枚追踪冰晶，均造成<span class=\"cryo\">**45%,\n22.5%,4.5%**</span>伤害。"
+  },
+  {
+   "name": "碎镜凛枝",
+   "type": "输出",
+   "icon": "skill-4.webp",
+   "description": "位于近处时，烁晶人将凝结尖冰，随后掷向地面爆裂，造成<span class=\"cryo\">**100%**</span>伤害。"
+  },
+  {
+   "name": "亘越古念",
+   "type": "防御",
+   "icon": "skill-5.webp",
+   "description": "烁晶人初始拥有厄生护罩，护罩两侧各拥有1枚灾石晶块，累计使用霰弹枪攻击<c=#ffdfbf>6</c>次才可破坏。<c=#ffbfbf>(斯露德)</c>间歇性出现护罩，需要用场地荧光光线聚焦击破。破坏使烁晶人失去<c=#ffdfbf>20%</c>生命值。"
+  },
+  {
+   "name": "轮掣翻棱",
+   "type": "防御",
+   "icon": "skill-6.webp",
+   "description": "处于侧方时，烁晶人将直接进行甩尾攻击，造成<span class=\"cryo\">**80%**</span>伤害。"
+  },
+  {
+   "name": "焰极烁灭",
+   "type": "妨害",
+   "icon": "skill-7.webp",
+   "description": "烁晶人发射一枚赤龙晶，造成<c=#b8b8b8>100%</c>伤害并摧毁掩体。"
+  },
+  {
+   "name": "盘灾覆厄",
+   "type": "爆发",
+   "icon": "skill-8.webp",
+   "description": "烁晶人移至场地中央，唤出2或4枚晶体，用16s后蓄力完成并发射，<c=#ffdfbf>秒杀</c>前台。晶体需要使用霰弹枪攻击<c=#ffdfbf>1</c>次才能破坏。破坏全部晶体会使烁晶人失去<c=#ffdfbf>29.5%</c>生命值。"
+  }
+ ],
+ "notes": [],
+ "shields": [],
+ "chargebar": [],
+ "energy": null,
+ "levelRows": [
+  {
+   "label": "TPS射击",
+   "level": 20,
+   "hp": 41250,
+   "atk": 1004,
+   "weight": 150,
+   "tenacity": 4000
+  },
+  {
+   "label": "TPS射击-斯露德",
+   "level": 20,
+   "hp": 85938,
+   "atk": 1004,
+   "weight": 150,
+   "tenacity": 4000
+  }
+ ],
+ "leyline": null,
+ "id": "the-shimmering-one",
+ "images": [
+  "chart.webp"
+ ],
+ "icon": "avatar.webp",
+ "tags": [
+  "第三人称射击（TPS）"
+ ]
+}

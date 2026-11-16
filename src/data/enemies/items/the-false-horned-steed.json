@@ -1,0 +1,82 @@
+{
+ "name": "赝造的角骏",
+ "nameEn": "The False Horned Steed",
+ "subtitle": "未抵白境之物",
+ "category": "NonCategorized",
+ "categoryLabel": "无分类",
+ "tier": "Quest",
+ "defaultLevel": 90,
+ "baseStats": {
+  "hp": {
+   "Value": 1793.121,
+   "Curve": "HP_2"
+  },
+  "atk": {
+   "Value": 25.12,
+   "Curve": "ATK_2"
+  },
+  "def": {
+   "Value": 500,
+   "Curve": "DEF_1"
+  }
+ },
+ "resistances": [
+  {
+   "name": "正常",
+   "pyro": 10,
+   "hydro": 10,
+   "anemo": 10,
+   "electro": 10,
+   "dendro": 10,
+   "cryo": 10,
+   "geo": 10,
+   "physical": 10
+  }
+ ],
+ "elementMastery": 0,
+ "multiplayerGroup": "1",
+ "weight": 20000,
+ "skills": [
+  {
+   "name": "虚明变造",
+   "type": "变幻",
+   "icon": "skill-1.webp",
+   "description": "角骏能够在5种首领之间进行变换，每个首领变体会随机施放技能。与摹结株不同的是它不会造成任何「蚀破」。"
+  },
+  {
+   "name": "凌跹怒摇",
+   "type": "输出",
+   "icon": "skill-2.webp",
+   "description": "角骏进行至多3段的普通攻击，每段均造成<c=#b8b8b8>50%</c>伤害。"
+  },
+  {
+   "name": "霜染金麟",
+   "type": "防御",
+   "icon": "skill-3.webp",
+   "description": "角骏飞速旋转双翼，造成<c=#b8b8b8>80%</c>伤害。"
+  }
+ ],
+ "notes": [],
+ "shields": [],
+ "chargebar": [],
+ "energy": null,
+ "levelRows": [
+  {
+   "label": "剧情首领",
+   "level": 90,
+   "hp": 4897328,
+   "atk": 3806,
+   "weight": 20000,
+   "tenacity": 4000
+  }
+ ],
+ "leyline": null,
+ "id": "the-false-horned-steed",
+ "images": [
+  "chart.webp"
+ ],
+ "icon": "avatar.webp",
+ "tags": [
+  "无分类"
+ ]
+}

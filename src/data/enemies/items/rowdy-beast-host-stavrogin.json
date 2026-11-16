@@ -1,0 +1,131 @@
+{
+ "name": "喧闹兽众·斯塔夫罗金",
+ "nameEn": "Rowdy Beast Host: Stavrogin",
+ "subtitle": "",
+ "category": "Legends",
+ "categoryLabel": "地方传奇",
+ "tier": "Legend",
+ "defaultLevel": 103,
+ "baseStats": {
+  "hp": {
+   "Value": 855.792,
+   "Curve": "HP_2"
+  },
+  "atk": {
+   "Value": 62.8,
+   "Curve": "ATK_2"
+  },
+  "def": {
+   "Value": 500,
+   "Curve": "DEF_1"
+  }
+ },
+ "resistances": [
+  {
+   "name": "正常",
+   "pyro": 10,
+   "hydro": 10,
+   "anemo": 10,
+   "electro": 10,
+   "dendro": 50,
+   "cryo": 10,
+   "geo": 10,
+   "physical": 10
+  },
+  {
+   "name": "虚弱",
+   "pyro": -40,
+   "hydro": -40,
+   "anemo": -40,
+   "electro": -40,
+   "dendro": 0,
+   "cryo": -40,
+   "geo": -40,
+   "physical": -40
+  }
+ ],
+ "elementMastery": 0,
+ "multiplayerGroup": "1",
+ "weight": 175,
+ "skills": [
+  {
+   "name": "囊中百货",
+   "type": "远程",
+   "icon": "skill-1.webp",
+   "description": "渠联使用手砲发射数枚果蔬弹药，造成<c=#b8b8b8>80%</c>伤害。"
+  },
+  {
+   "name": "销损情报",
+   "type": "输出",
+   "icon": "skill-2.webp",
+   "description": "渠联竖着使用手砲上的斧子进行下劈，造成<c=#b8b8b8>100%</c>伤害。"
+  },
+  {
+   "name": "急火礼弹",
+   "type": "爆发",
+   "icon": "skill-3.webp",
+   "description": "渠联将手砲立起，并令其向空中发射数6枚果蔬，并在玩家处落地，均造成<c=#99ff85>80%</c>伤害。受`星烁反应`影响后，手砲不会及时响应，而将连续发射4枚果蔬，全砸在渠联脸上，造成<c=#99ff85>80%</c>伤害。"
+  },
+  {
+   "name": "倾情盖谊",
+   "type": "辅助",
+   "icon": "skill-4.webp",
+   "description": "进行「情谊佑助」时，负责维持`支援护罩·刚`，维持期间召唤下落水果攻击，造成<c=#99ff86>80%</c>伤害，若受`星烁反应`影响，则所有水果都转为命中己方护罩。低于<c=#ffdfbf>50%</c>生命值时，其余2位兽众将加入战斗并保护渠联，狮獒展开`支援护罩·柔`，长耳每<c=#ffdfbf>3s</c>产生<c=#bfffdf>排斥风场</c>。受保护时生命值不会低于<c=#ffdfbf>25%</c>。"
+  }
+ ],
+ "notes": [
+  {
+   "text": "支援护罩·柔",
+   "desc": "48水盾，持续30s，受「星烁反应」影响，当护罩受到雷/风/冰元素伤害时，根据所受攻击的元素量，扣除4水(2单位以下)或8水(2单位及以上)，击破后三者虚弱15s。"
+  },
+  {
+   "text": "支援护罩·刚",
+   "desc": "全体生命盾，继承狮獒自身30%生命值，持续30s，击破后三者虚弱15s。\n若护罩超时未击破，那么所有成员都恢复25%生命值，同时提高25%攻击力。"
+  }
+ ],
+ "shields": [
+  {
+   "name": "支援护罩·柔",
+   "description": "48水盾，持续30s，受「星烁反应」影响，当护罩受到雷/风/冰元素伤害时，根据所受攻击的元素量，扣除4水(2单位以下)或8水(2单位及以上)，击破后三者虚弱15s。",
+   "elementType": "Water",
+   "duration": 30
+  },
+  {
+   "name": "支援护罩·刚",
+   "description": "全体生命盾，继承狮獒自身30%生命值，持续30s，击破后三者虚弱15s。\n若护罩超时未击破，那么所有成员都恢复25%生命值，同时提高25%攻击力。",
+   "elementType": "",
+   "duration": 30
+  }
+ ],
+ "chargebar": [],
+ "energy": null,
+ "levelRows": [
+  {
+   "label": "地方传奇",
+   "level": 103,
+   "hp": 3838912,
+   "atk": 13054,
+   "weight": 175,
+   "tenacity": 210
+  },
+  {
+   "label": "历经百战",
+   "level": 100,
+   "hp": 1087127,
+   "hpNote": "24.2%",
+   "atk": 7387,
+   "atkNote": "60%",
+   "weight": 175,
+   "tenacity": 210
+  }
+ ],
+ "leyline": null,
+ "id": "rowdy-beast-host-stavrogin",
+ "images": [
+  "chart.webp"
+ ],
+ "icon": "avatar.webp",
+ "tags": [
+  "地方传奇"
+ ]
+}

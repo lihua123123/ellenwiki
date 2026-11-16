@@ -22,7 +22,7 @@
  },
  "resistances": [
   {
-   "name": "开局",
+   "name": "深渊开局",
    "pyro": 210,
    "hydro": 210,
    "anemo": 250,

@@ -1,0 +1,176 @@
+{
+ "name": "浪涛锚定者",
+ "nameEn": "Wavebinder",
+ "subtitle": "于风浪中贪婪索求",
+ "category": "MagicalBeasts",
+ "categoryLabel": "异种魔兽",
+ "tier": "Boss",
+ "defaultLevel": 103,
+ "baseStats": {
+  "hp": {
+   "Value": 393.936,
+   "Curve": "HP_2"
+  },
+  "atk": {
+   "Value": 100.48,
+   "Curve": "ATK_2"
+  },
+  "def": {
+   "Value": 500,
+   "Curve": "DEF_1"
+  }
+ },
+ "resistances": [
+  {
+   "name": "正常",
+   "pyro": 10,
+   "hydro": 70,
+   "anemo": 10,
+   "electro": -10,
+   "dendro": 10,
+   "cryo": 10,
+   "geo": 10,
+   "physical": 10
+  },
+  {
+   "name": "奋勇",
+   "pyro": 100,
+   "hydro": 160,
+   "anemo": 100,
+   "electro": 80,
+   "dendro": 100,
+   "cryo": 100,
+   "geo": 100,
+   "physical": 100
+  }
+ ],
+ "elementMastery": 0,
+ "multiplayerGroup": "1",
+ "weight": 300,
+ "skills": [
+  {
+   "name": "锋近定海",
+   "type": "输出",
+   "icon": "skill-1.webp",
+   "description": "锚定者使用巨锚挥舞两下，依次造成<c=#7fbfff>40%,40%</c>伤害。"
+  },
+  {
+   "name": "擎桅转舷",
+   "type": "输出",
+   "icon": "skill-2.webp",
+   "description": "锚定者侧方向使用巨锚猛击，造成<c=#7fbfff>60%</c>伤害。"
+  },
+  {
+   "name": "纵礁沉破",
+   "type": "输出",
+   "icon": "skill-3.webp",
+   "description": "距离较近时，锚定者举起巨锚，进行一次下砸，造成<c=#7fbfff>70%</c>伤害。"
+  },
+  {
+   "name": "震涡坠载",
+   "type": "位移",
+   "icon": "skill-4.webp",
+   "description": "距离较远时，锚定者举着锚飞过来下砸，造成<c=#7fbfff>80%</c>伤害。"
+  },
+  {
+   "name": "擂襟鸷击",
+   "type": "位移",
+   "icon": "skill-5.webp",
+   "description": "「奋勇」状态下距离较远时，锚定者握拳飞过来猛击，造成<c=#7fbfff>100%</c>伤害，一般后随「归涛奏溯」。"
+  },
+  {
+   "name": "归涛奏溯",
+   "type": "防御",
+   "icon": "skill-6.webp",
+   "description": "「奋勇」状态下特定技能结束或处于侧后方时，锚定者翘起尾部，转身横扫一次，接触造成<c=#7fbfff>75%</c>伤害。"
+  },
+  {
+   "name": "奔涣渊潮",
+   "type": "远程",
+   "icon": "skill-7.webp",
+   "description": "「奋勇」状态下距离较远时，锚定者喷射水流从下往上扫，造成<c=#7fbfff>60%</c>伤害，水注留下一些泉眼，一段时间后喷发造成<c=#7fbfff>40%</c>伤害。一般后随「归涛奏溯」。"
+  },
+  {
+   "name": "骇武顽浪",
+   "type": "猛攻",
+   "icon": "skill-8.webp",
+   "description": "「奋勇」状态下，锚定者用力挥舞巨锚进行连续5段的攻击，依次造成<c=#7fbfff>50%,\n50%,50%,50%,75%</c>伤害。"
+  },
+  {
+   "name": "酒酣仗胆",
+   "type": "天赋",
+   "icon": "skill-9.webp",
+   "description": "锚定者会不间断进行「小酌」或「酣饮」，增加自身的`「豪意值」`。该值满时，锚定者会进入「奋勇」状态，持续<c=#ffdfbf>80s</c>，该状态下豪意值会不断衰减，清空时会中断当前动作并退出「奋勇」。受到<c=#ffacff>雷元素伤害</c>时，豪意值会额外减少。"
+  },
+  {
+   "name": "海暴厄霆",
+   "type": "天赋",
+   "icon": "skill-10.webp",
+   "description": "锚定者拥有隐性「麻痹值」，上限<c=#ffdfbf>90</c>点(「奋勇」状态<c=#ffdfbf>45点</c>)，当锚定者受到<c=#ffdfbf>无附着雷</c>/<c=#ffdfbf>n单位雷</c>/<c=#dfbfff>星超导雷伤</c>害时，麻痹值增加<c=#ffdfbf>0.8</c>/<c=#ffdfbf>2n</c>/<c=#ffdfbf>10</c>点。当麻痹值达上限时，会麻痹并中断当前动作，随后清空并重置「酒酣仗胆」饮用CD。"
+  }
+ ],
+ "notes": [
+  {
+   "text": "豪意值",
+   "desc": "上限<c=#ffdfbf>600</c>点，每次「小酌」至多<c=#ffdfbf>+49%</c>(294)， 「酣饮」至多<c=#ffdfbf>+96%</c>(576)；当进入「奋勇」状态时，该值每秒<c=#ffdfbf>-7.5</c>，持续约<c=#ffdfbf>80s</c>。若受<c=#bfccff>「星烁反应」</c>影响，豪意值积累效率变为<c=#ffbfbf>75%</c>，则「小酌」与「酣饮」分别<c=#ffdfbf>+42%</c>(252)/<c=#ffdfbf>+72%</c>(432)。<c=#ffdfbf>(仅大世界)</c>当退出「奋勇」状态时，积累效率为<c=#ffbfbf>30%</c>，即「小酌」与「酣饮」分别<c=#ffdfbf>+14.7%</c>(88.2)/<c=#ffdfbf>+28.8%</c>(172.8)，受<c=#bfccff>「星烁反应」</c>影响变为<c=#ffdfbf>+11.025%</c>(66.15)/<c=#ffdfbf>+21.6%</c>(129.6)。\n位于深渊内时，开局饮用均为「酣饮」。「奋勇」状态下受到<c=#ffdfbf>无附着雷</c>/<c=#ffdfbf>n单位雷</c>/<c=#dfbfff>星超导雷伤</c>时<c=#ffdfbf>-4</c>/<c=#ffdfbf>-10n</c>/<c=#ffdfbf>-50</c>点豪意值。\n<c=#ffdfbf>(仅深渊)</c>「奋勇」状态下攻击力<c=#ffdfbf>提升25%</c>。"
+  }
+ ],
+ "shields": [],
+ "chargebar": [],
+ "energy": {
+  "element": "Hydro",
+  "elementLabel": "水",
+  "raw": "HP[0x2],HO[66,33]",
+  "rows": [
+   {
+    "hp": 66,
+    "particle": 0,
+    "orb": 1
+   },
+   {
+    "hp": 33,
+    "particle": 0,
+    "orb": 1
+   },
+   {
+    "hp": 0,
+    "particle": 2,
+    "orb": 0
+   }
+  ]
+ },
+ "levelRows": [
+  {
+   "label": "首领",
+   "level": 103,
+   "hp": 1767118,
+   "atk": 20886,
+   "weight": 300,
+   "tenacity": 4000
+  }
+ ],
+ "leyline": {
+  "name": "浪涛锚定者·狂飙突噬",
+  "nameEn": "",
+  "category": "StygianOnslaught",
+  "categoryLabel": "幽境危战",
+  "portrait": "",
+  "difficulties": [],
+  "resistances": [],
+  "skills": [],
+  "notes": [],
+  "shields": []
+ },
+ "id": "wavebinder",
+ "leylineImages": [
+  "leyline.webp"
+ ],
+ "images": [
+  "chart.webp"
+ ],
+ "icon": "avatar.webp",
+ "tags": [
+  "异种魔兽",
+  "幽境危战"
+ ]
+}
