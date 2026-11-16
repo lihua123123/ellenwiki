@@ -8,7 +8,9 @@
  *   #/artifacts             圣遗物图鉴
  *   #/artifacts/:name       圣遗物详情
  *   #/formulas/:game        伤害公式（genshin / sr / zzz）
- *   #/boss                  幽境危战（周期挑战）
+ *   #/boss                  幽境危战（周期挑战）—— 本版隐藏，代码保留
+ *   #/abyss                 深境螺旋（周期挑战）—— 本版隐藏，代码保留
+ *   #/theater               幻想真境剧诗（周期挑战）—— 本版隐藏，代码保留
  *   #/enemies               敌人图鉴
  *   #/enemies/:id           敌人详情
  *   #/my-characters         我的角色（UID 取数 / GOOD 导入 + 圣遗物副词条统计）
@@ -20,16 +22,25 @@ import './core/colors.js';
 
 // 路由级动态加载：每个页面独立成 chunk，首屏只加载当前页 + 公共依赖；
 // katex / marked 等随各自页面按需懒加载，避免全部打进首屏包。
+//
+// hidden: true = 临时下线，不渲染导航项也不参与路由解析（直接访问会回落到默认页），
+// 页面代码与数据保留 —— 要恢复某页，把那条的 hidden 删掉即可。
+// 2026-11-16：周期挑战三页恢复对外（数据已由 Lunaris/Alioth 补齐并校验）。
 const MODULES = [
   { id: 'characters', title: '角色图鉴', icon: '👤', group: '数据图鉴', loader: () => import('./pages/characters.js'), init: 'initCharactersPage' },
   { id: 'weapons',    title: '武器图鉴', icon: '⚔️', group: '数据图鉴', loader: () => import('./pages/weapons.js'), init: 'initWeaponsPage' },
   { id: 'artifacts',  title: '圣遗物图鉴', icon: '🏵️', group: '数据图鉴', loader: () => import('./pages/artifacts.js'), init: 'initArtifactsPage' },
   { id: 'enemies',    title: '敌人图鉴', icon: '📖', group: '数据图鉴', loader: () => import('./pages/enemies.js'), init: 'initEnemiesPage' },
+  { id: 'abyss',      title: '深境螺旋', icon: '🌀', group: '周期挑战', loader: () => import('./pages/abyss.js'), init: 'initAbyssPage' },
+  { id: 'theater',    title: '幻想真境剧诗', icon: '🎭', group: '周期挑战', loader: () => import('./pages/theater.js'), init: 'initTheaterPage' },
   { id: 'boss',       title: '幽境危战', icon: '👹', group: '周期挑战', loader: () => import('./pages/boss.js'), init: 'initBossPage' },
   { id: 'formulas',   title: '伤害公式', icon: '∑',  group: '计算工具', loader: () => import('./pages/formulas.js'), init: 'initFormulasPage' },
   { id: 'my-characters', title: '我的角色', icon: '🎴', group: '计算工具', loader: () => import('./pages/my-characters.js'), init: 'initMyCharactersPage' },
   { id: 'developer',  title: '开发者 · 数据 API', icon: '🔌', group: '关于', loader: () => import('./pages/developer.js'), init: 'initDeveloperPage' },
 ];
+
+// 隐藏的模块既不进导航也不参与路由
+const VISIBLE_MODULES = MODULES.filter((m) => !m.hidden);
 
 const mainEl = document.getElementById('app-main');
 const navEl = document.getElementById('side-nav');
@@ -37,7 +48,7 @@ const navEl = document.getElementById('side-nav');
 // ---- 侧边导航（按组渲染） ----
 const navLinks = {};
 let lastGroup = null;
-MODULES.forEach(mod => {
+VISIBLE_MODULES.forEach(mod => {
   if (mod.group !== lastGroup) {
     const label = document.createElement('div');
     label.className = 'nav-group-label';
@@ -57,7 +68,7 @@ MODULES.forEach(mod => {
 
 function parseHash() {
   const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  const moduleId = MODULES.some(m => m.id === parts[0]) ? parts[0] : 'characters';
+  const moduleId = VISIBLE_MODULES.some(m => m.id === parts[0]) ? parts[0] : 'characters';
   return { moduleId, params: parts.slice(1) };
 }
 
