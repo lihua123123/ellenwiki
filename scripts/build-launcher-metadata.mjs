@@ -345,6 +345,26 @@ let linkCount = 0;
   }
 }
 
+/* ===== 深境楼层表：随快照下发 =====
+ * TowerFloor/TowerLevel 原先只随包，导致新期次的楼层/怪物必须重装才生效
+ * （124 期第 11/12 层就是这么空的）。这里把 launcher 仓库里的当前版本一并写进快照，
+ * 客户端优先读同步目录，以后补楼层只改数据、不用再发版。 */
+for (const name of ['TowerFloor.json', 'TowerLevel.json']) {
+  const src = resolve(
+    ROOT, '..', 'ellen-launcher', 'src', 'Ellen.Launcher', 'Ellen.Launcher',
+    'Resource', 'Metadata', 'Genshin', 'CHS', name,
+  );
+  if (!existsSync(src)) {
+    problems.push(`深境楼层表缺失：${src}`);
+    continue;
+  }
+  try {
+    writeJson(name, JSON.parse(readFileSync(src, 'utf-8')));
+  } catch (e) {
+    problems.push(`深境楼层表解析失败：${name}：${e.message}`);
+  }
+}
+
 /* ===== 元素附着及产球（与 /api/attachment 同源，均出自 src/data/characters.js） =====
  * 启动器原本把这份数据随包固化成 Resource/CombatNotes/AvatarCombatNotes.json，
  * 只能靠重新发版更新；放进快照后跟角色/武器一起自动同步。

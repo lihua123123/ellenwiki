@@ -25,15 +25,15 @@ import './core/colors.js';
 //
 // hidden: true = 临时下线，不渲染导航项也不参与路由解析（直接访问会回落到默认页），
 // 页面代码与数据保留 —— 要恢复某页，把那条的 hidden 删掉即可。
-// 2026-11-16：周期挑战三页恢复对外（数据已由 Lunaris/Alioth 补齐并校验）。
+// 2026-11-12：周期挑战三页（深境螺旋 / 幻想真境剧诗 / 幽境危战）本版暂不对外，统一隐藏。
 const MODULES = [
   { id: 'characters', title: '角色图鉴', icon: '👤', group: '数据图鉴', loader: () => import('./pages/characters.js'), init: 'initCharactersPage' },
   { id: 'weapons',    title: '武器图鉴', icon: '⚔️', group: '数据图鉴', loader: () => import('./pages/weapons.js'), init: 'initWeaponsPage' },
   { id: 'artifacts',  title: '圣遗物图鉴', icon: '🏵️', group: '数据图鉴', loader: () => import('./pages/artifacts.js'), init: 'initArtifactsPage' },
   { id: 'enemies',    title: '敌人图鉴', icon: '📖', group: '数据图鉴', loader: () => import('./pages/enemies.js'), init: 'initEnemiesPage' },
-  { id: 'abyss',      title: '深境螺旋', icon: '🌀', group: '周期挑战', loader: () => import('./pages/abyss.js'), init: 'initAbyssPage' },
-  { id: 'theater',    title: '幻想真境剧诗', icon: '🎭', group: '周期挑战', loader: () => import('./pages/theater.js'), init: 'initTheaterPage' },
-  { id: 'boss',       title: '幽境危战', icon: '👹', group: '周期挑战', loader: () => import('./pages/boss.js'), init: 'initBossPage' },
+  { id: 'abyss',      title: '深境螺旋', icon: '🌀', group: '周期挑战', loader: () => import('./pages/abyss.js'), init: 'initAbyssPage', hidden: true },
+  { id: 'theater',    title: '幻想真境剧诗', icon: '🎭', group: '周期挑战', loader: () => import('./pages/theater.js'), init: 'initTheaterPage', hidden: true },
+  { id: 'boss',       title: '幽境危战', icon: '👹', group: '周期挑战', loader: () => import('./pages/boss.js'), init: 'initBossPage', hidden: true },
   { id: 'formulas',   title: '伤害公式', icon: '∑',  group: '计算工具', loader: () => import('./pages/formulas.js'), init: 'initFormulasPage' },
   { id: 'my-characters', title: '我的角色', icon: '🎴', group: '计算工具', loader: () => import('./pages/my-characters.js'), init: 'initMyCharactersPage' },
   { id: 'developer',  title: '开发者 · 数据 API', icon: '🔌', group: '关于', loader: () => import('./pages/developer.js'), init: 'initDeveloperPage' },
