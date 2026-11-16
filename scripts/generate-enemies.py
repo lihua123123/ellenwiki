@@ -196,22 +196,25 @@ def float_num(s):
 
 
 def extract_leyline_mechanism(blocks):
-    """幽境 mxml 右侧「机制数据」段的机制条目 → [{text, desc}]。
+    """幽境 mxml「机制数据」段的机制条目 → [{text, desc}]。
 
-    版式：标题块（如「克寒豪胆：」x≈1472，短文本，以中文冒号结尾），
-    紧随其下是同 x 的正文块；一段正文可能含 (N4)/(N5) 分支与换行。
-    标题块按 y 排序，取下一个正文块作为 desc（跳过其它短标题）。
+    版式有两种：机制块在右侧（如浪涛锚定者 x≈1472）或左侧（x≈64）。
+    统一规律：短标题（以中文冒号结尾）紧跟同列正文块，正文可能含 (N3)/(N5) 分支。
+    按 y 排序后，取同列最近的一个较长正文块作为 desc。
     """
+    # 标题：短、以中文冒号结尾、非段头（机制数据/抗性数据/技能变化）
     titles = [(y, x, t.strip()) for y, x, t in blocks
-              if x >= 1400 and t.strip().endswith('：') and len(t.strip()) <= 12]
+              if t.strip().endswith('：') and len(t.strip()) <= 14
+              and not any(h in t for h in ('机制数据', '抗性数据', '技能变化'))]
     if not titles:
         return []
+    # 正文：同列的较长文本块（英文副标题/HP 记法排除）
     bodies = [(y, x, t.strip()) for y, x, t in blocks
-              if x >= 1400 and not t.strip().endswith('：')
-              and len(t.strip()) > 12 and '机制数据' not in t]
+              if not t.strip().endswith('：') and len(t.strip()) > 12
+              and '机制数据' not in t and '抗性数据' not in t]
     notes = []
     for ty, tx, title in titles:
-        cands = [(by - ty, bx, b) for by, bx, b in bodies
+        cands = [(by - ty, abs(bx - tx), b) for by, bx, b in bodies
                  if by > ty and abs(bx - tx) < 80]
         if not cands:
             continue
@@ -1736,6 +1739,8 @@ def main():
         if not ley_notes and ley_blocks:
             # 幽境机制数据在 mxml 右侧「机制数据」段，上游字段不带 → 从版式提取
             ley_notes = extract_leyline_mechanism(ley_blocks)
+        # 6.1 seed 变体可能已按 mxml 补好难度/立绘；后续用空值覆盖时保留这些非空字段
+        _prior = base.get('leyline') or {}
         base['leyline'] = {
             'name': ley_e['name'],
             'nameEn': ley_e['nameEn'],
@@ -1761,6 +1766,11 @@ def main():
                     'multiplier': co.get(key), 'advantage': '',
                 })
             base['leyline']['difficulties'] = rows
+        # 6.1 seed 变体已按 mxml 补好的字段，本轮若为空则回补（不被覆盖成空）
+        if _prior:
+            for _k in ('portrait', 'difficulties', 'resistances', 'skills', 'notes', 'shields'):
+                if not base['leyline'].get(_k) and _prior.get(_k):
+                    base['leyline'][_k] = _prior[_k]
         # 幽境专属内容图：按「<战役>-<幽境名>」的幽境名匹配 ECLeyLine 种子图，
         # 不放基础图顶替（基础图只属于基础内容块）。
         _ley_src = _load_v2_leyline_map().get(norm_key(base['leyline']['name']))
@@ -1874,19 +1884,25 @@ def main():
             if _seed and _seed.exists():
                 save_chart_webp(_seed, _img_dir / 'leyline.webp')
                 _base['leylineImages'] = ['leyline.webp']
+            # 幽境变体即使源里没有独立条目，机制/难度仍在 MXMLLeyline/*.mxml 里，
+            # 按名称找到对应 mxml 一次性补全，避免后续「无数据」路径留空。
+            _mx = next((s for s in sources if s.mxml
+                        and norm_key(_lv['name']) in norm_key(s.name)), None)
+            _blocks = parse_mxml_blocks(_mx.mxml) if _mx else []
             _base['leyline'] = {
                 'name': _lv['name'],
                 'nameEn': _lv.get('nameEn', ''),
                 'category': 'StygianOnslaught',
                 'categoryLabel': CATEGORY_LABELS.get('StygianOnslaught', '幽境危战'),
-                'portrait': '',
-                'difficulties': [],
+                'portrait': 'leyline.webp' if _seed and _seed.exists() else '',
+                'difficulties': extract_leyline_difficulty(_blocks),
                 'resistances': [],
                 'skills': [],
-                'notes': [],
+                'notes': extract_leyline_mechanism(_blocks),
                 'shields': [],
             }
-            print(f'  幽境变体（无数据）：{_lv["name"]} → {_base["name"]}')
+            print(f'  幽境变体（mxml 补机制 {len(_base["leyline"]["notes"])} 条 / 难度 '
+                  f'{len(_base["leyline"]["difficulties"])} 档）：{_lv["name"]} → {_base["name"]}')
 
     # 6) 图片 + mxml 补数据（基础条目）
     # 源页缺 Tier、但同族/目录已标首领的周本条目 → 补齐档位（仅标注，不改数值）
@@ -2034,6 +2050,18 @@ def main():
     NOTE_EXCLUDE = {('丘林', '机制')}
 
     for e in entries:
+        # 落盘前最后兜底：seed 幽境变体若机制/难度仍空，按名称找 MXMLLeyline 补齐。
+        # 放在这里是为了避开前面所有 leyline 赋值点的覆盖（6/6.1/6.2 步）。
+        _ly = e.get('leyline')
+        if _ly and (not _ly.get('notes') or not _ly.get('difficulties')):
+            _mx = next((s for s in sources if s.mxml
+                        and norm_key(_ly.get('name')) in norm_key(s.name)), None)
+            if _mx:
+                _bl = parse_mxml_blocks(_mx.mxml)
+                if not _ly.get('notes'):
+                    _ly['notes'] = extract_leyline_mechanism(_bl)
+                if not _ly.get('difficulties'):
+                    _ly['difficulties'] = extract_leyline_difficulty(_bl)
         tags = []
         if e['categoryLabel']:
             tags.append(e['categoryLabel'])
