@@ -908,8 +908,8 @@
     "bosses": [
       {
         "shortName": "浪涛锚定者",
-        "imgUrl": "images/浪涛锚定者·狂飙突噬.webp",
-        "imgLocal": "浪涛锚定者·狂飙突噬.webp",
+        "imgUrl": "images/浪涛锚定者·狂飙突噬.png",
+        "imgLocal": "浪涛锚定者·狂飙突噬.png",
         "imgMissing": false,
         "fullName": "浪涛锚定者·狂飙突噬",
         "hp": "N5 / N6：1531,0194 / 3351,7377",
