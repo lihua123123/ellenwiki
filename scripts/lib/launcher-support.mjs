@@ -12,7 +12,8 @@
  *      推导。但两端期次编号并不一致，所以**不按 id 硬拼**，而是：
  *        · 先用「起始时间」把 wiki 期次锚定到随包行，得到唯一偏移量；
  *        · 偏移量必须全局一致（不一致就整体放弃推导，只保留随包表并记 problem）；
- *        · 随包已有期次**原样保留**（P1-A 只做追加，不改既有行，避免把上游排版错误带进快照）；
+ *        · 随包已有期次的时间/楼层/期名**原样保留**（避免把上游错位时间带进快照）；
+ *          唯一例外：Descriptions 为空的期次，用 wiki（Alioth）环境文案回填该空字段；
  *        · 只追加「随包没有 + 时间不重叠 + 依赖可解析」的新期；
  *        · 推不出的字段留空并记 problem，绝不编造（例如幽境期次名不在任何上游数据里）。
  *
@@ -50,6 +51,11 @@ export const ELEMENT_ID = {
 
 /* 直接从随包表复制的静态表（Launcher 侧有 DTO，AOG 侧无同构数据） */
 export const COPY_TABLES = [
+  /* 成就：随包表此前不进 ZIP，7.2 新成就只能重装才生效。
+     Launcher 的 MetadataFileStrategies 已登记 Achievement / AchievementGoal，
+     进 ZIP 后优先读同步快照，以后补成就只改数据、不用发版。 */
+  'Achievement.json',
+  'AchievementGoal.json',
   'Reliquary.json',
   'ReliquarySet.json',
   'ReliquaryMainAffix.json',
@@ -84,6 +90,27 @@ export const toDateKey = (t) => `${t.y}-${pad(t.mo)}-${pad(t.d)}`;
 export const toEpoch = (t) => Date.UTC(t.y, t.mo - 1, t.d, t.h - 8, t.mi, t.s) / 1000;
 
 const withTime = (date, hms) => ({ ...date, h: hms.h, mi: hms.mi, s: hms.s });
+
+/* 深渊环境文案富文本：wiki 侧是 Alioth 的 <color style='color:var(--alioth-highlight-color)'>
+   或旧 Lunaris 的 <color=#F39000>；Launcher 的 MiHoYo 语法解析器只认 <color=#RRGGBB>，
+   且按 `<color=` 后紧跟 '#' 定位（见 MiHoYoSyntaxParser.ParseColor）。这里统一归一到
+   <color=#F39000>（与随包 124 期一致的高亮色），未知 CSS 变量一律降级为该色，不丢字。 */
+const LAUNCHER_HIGHLIGHT = '#F39000';
+function toLauncherRichText(text) {
+  return String(text ?? '')
+    .replace(/<color\b[^>]*>([\s\S]*?)<\/color>/gi, (_, inner) => `<color=${LAUNCHER_HIGHLIGHT}>${inner}</color>`)
+    .replace(/<br\s*\/?>/gi, '<br>')
+    .trim();
+}
+
+/** 从 wiki 期次取深渊环境文案（Alioth environment 优先，旧 monthlyBuff 兜底），已转 Launcher 格式 */
+function towerDescriptions(p) {
+  const raw = (Array.isArray(p?.environment) && p.environment.length)
+    ? p.environment
+    : String(p?.monthlyBuff || '').split('\n');
+  const out = raw.map(toLauncherRichText).filter(Boolean);
+  return [...new Set(out)];
+}
 
 /** 区间重叠判断（闭区间；相邻期次 End=…03:59:59 / Begin=…10:00:00 不算重叠） */
 function overlaps(a, b) {
@@ -142,6 +169,7 @@ function buildTowerSchedule({ bundled, wiki, floorIds, problems, fatal, checks }
   let anchored = 0;
   const mismatches = [];
   const candidates = [];
+  const refilled = [];
 
   for (const p of wiki) {
     const id = Number(p.id);
@@ -158,6 +186,16 @@ function buildTowerSchedule({ bundled, wiki, floorIds, problems, fatal, checks }
         anchored += 1;
       } else {
         mismatches.push({ id, wiki: [p.begin, p.end], bundled: [existing.Open, existing.Close] });
+      }
+      /* 随包行的 Descriptions 为空时，用 wiki（Alioth）环境文案回填：
+         只补这一个空字段，不动随包的 Open/Close/FloorIds/BuffName，避免带上游错位。
+         wiki 末尾错位期（125/126）时间不可信，但 id 对应的期次名与祝福文案是对的。 */
+      if ((!Array.isArray(existing.Descriptions) || existing.Descriptions.length === 0)) {
+        const desc = towerDescriptions(p);
+        if (desc.length) {
+          existing.Descriptions = desc;
+          refilled.push({ id, name: existing.BuffName || p.name || '' });
+        }
       }
       continue;
     }
@@ -191,17 +229,17 @@ function buildTowerSchedule({ bundled, wiki, floorIds, problems, fatal, checks }
       continue;
     }
 
-    /* 描述：月之祝福优先；上游近几期 monthlyBuff 为空，退到「唯一一条非空楼层增益」；
-       多条互不相同则不猜，留空并说明。 */
-    const monthly = String(c.p.monthlyBuff || '').trim();
+    /* 描述：Alioth environment 优先（已转 Launcher 富文本），旧 monthlyBuff 兜底；
+       两者都空时退到「唯一一条非空楼层增益」，多条互不相同则不猜，留空并说明。 */
+    const envDesc = towerDescriptions(c.p);
     const floorBuffs = [...new Set((c.p.floors || [])
       .map((f) => String(f.secondBuff || '').trim())
       .filter(Boolean))];
     let descriptions = [];
     let descSource = 'none';
-    if (monthly) {
-      descriptions = [monthly];
-      descSource = 'monthlyBuff';
+    if (envDesc.length) {
+      descriptions = envDesc;
+      descSource = c.p.environmentSource === 'alioth' ? 'alioth.environment' : 'monthlyBuff';
     } else if (floorBuffs.length === 1) {
       descriptions = floorBuffs;
       descSource = 'floor.secondBuff';
@@ -224,7 +262,7 @@ function buildTowerSchedule({ bundled, wiki, floorIds, problems, fatal, checks }
   }
 
   kept.sort((a, b) => a.Id - b.Id);
-  checks.tower = { anchored, mismatches: mismatches.length, added: added.length };
+  checks.tower = { anchored, mismatches: mismatches.length, added: added.length, refilled: refilled.length };
   if (mismatches.length) {
     problems.push(
       `深境：${mismatches.length} 期 wiki 与随包起止时间不一致（保留随包值）`
@@ -241,6 +279,7 @@ function buildTowerSchedule({ bundled, wiki, floorIds, problems, fatal, checks }
     carried: kept.length - added.length,
     notes: [
       `锚定：${anchored} 期与随包同 id 且起止时间一致`,
+      ...refilled.map((r) => `回填第 ${r.id} 期（${r.name}）空 Descriptions ← wiki/Alioth 环境文案`),
       ...added.map((a) => `新增期次 ${a.id}（Descriptions 来源 ${a.descSource}）`),
       mismatches.length ? `${mismatches.length} 期时间不一致，已保留随包值` : '',
     ].filter(Boolean),
